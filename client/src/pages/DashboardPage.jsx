@@ -1,5 +1,5 @@
 import { useEffect, useRef, useMemo, useState } from "react";
-import { Send, Search, MoreVertical, Paperclip, Smile, Mic, CheckCheck, User as UserIcon, LogOut, Plus, X, Image as ImageIcon, File as FileIcon, Phone, Video, Shield } from "lucide-react";
+import { Send, Search, MoreVertical, Paperclip, Smile, Mic, CheckCheck, User as UserIcon, LogOut, Plus, X, Image as ImageIcon, File as FileIcon, Phone, Video, Shield, ArrowLeft } from "lucide-react";
 import EmojiPicker from "emoji-picker-react";
 import { api } from "../lib/api.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -155,7 +155,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="wa-shell">
+    <div className={`wa-shell ${activeChat ? 'chat-active' : ''}`}>
       <aside className="wa-sidebar">
         <header className="wa-header">
           <div className="wa-icon-btn">
@@ -208,7 +208,7 @@ export default function DashboardPage() {
 
       <main className="wa-main">
         {!activeChat ? (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 40 }}>
+          <div className="wa-intro-screen" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 40 }}>
              <img src="https://static.whatsapp.net/rsrc.php/v3/y6/r/wa669ae5bc9.png" alt="intro" style={{ width: 300, marginBottom: 40 }}/>
              <h1 style={{ color: 'var(--wa-text-title)', fontWeight: 300, fontSize: '2rem' }}>WhatsApp Web</h1>
              <p style={{ color: 'var(--wa-text-muted)', marginTop: 15, fontSize: '0.9rem', maxWidth: 450 }}>Start messaging right here and right now. Connect with your friends and share your world.</p>
@@ -220,6 +220,7 @@ export default function DashboardPage() {
           <>
             <header className="wa-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <button className="wa-icon-btn wa-back-btn" onClick={() => setActiveChat(null)}><ArrowLeft size={20}/></button>
                 <div style={{ width: 40, height: 40, borderRadius: '50%', background: '#6a7175', display: 'grid', placeItems: 'center', color: '#fff' }}>
                   {(activeChat.type === 'direct' ? directory.usersById[activeChat.id]?.name : directory.groupsById[activeChat.id]?.name)?.[0]?.toUpperCase() || "?"}
                 </div>
