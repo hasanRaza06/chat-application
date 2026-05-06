@@ -221,12 +221,14 @@ app.get("/api/admin/users", requireAuth, requireAdmin, async (_, res) => {
 });
 
 // Serve frontend in production
-const clientDistPath = path.join(process.cwd(), "../client/dist");
-app.use(express.static(clientDistPath));
+if (process.env.NODE_ENV === "production") {
+  const clientDistPath = path.join(process.cwd(), "../client/dist");
+  app.use(express.static(clientDistPath));
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(clientDistPath, "index.html"));
-});
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(clientDistPath, "index.html"));
+  });
+}
 
 const io = new Server(server, {
   cors: {
